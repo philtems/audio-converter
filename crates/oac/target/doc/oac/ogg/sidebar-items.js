@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT_SERIAL","OAC_HEAD_MAGIC","OAC_TAGS_MAGIC","OGG_OAC_MAPPING_VERSION"],"mod":["ambisonics_channel_order","ambisonics_normalization","channel_layout"],"struct":["OacHead","OacTags","OggPacket","OggReadStatus","OggReader","OggWriteStatus","OggWriter"]};

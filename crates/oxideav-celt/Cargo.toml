@@ -1,0 +1,29 @@
+# Vendored copy of oxideav-celt 0.1.16 (MIT), with local performance
+# fixes for the encoder: the forward transform now uses a cached cosine
+# basis and an FFT fast path instead of re-evaluating a cos() per matrix
+# element on every frame (see src/mdct.rs). Kept as a path patch so the
+# fix stays available until it lands upstream:
+# https://github.com/OxideAV/oxideav-celt
+[package]
+name = "oxideav-celt"
+version = "0.1.16"
+edition = "2024"
+rust-version = "1.95"
+authors = ["Mark Karpeles"]
+description = "Pure-Rust CELT (MDCT path of Opus) — vendored with cached/FFT MDCT performance fixes"
+license = "MIT"
+repository = "https://github.com/OxideAV/oxideav-celt"
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+
+[lib]
+name = "oxideav_celt"
+path = "src/lib.rs"
+
+[dependencies.oxideav-core]
+version = "0.1"
+
+[dependencies.rustfft]
+version = "6.4"

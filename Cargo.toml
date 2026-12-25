@@ -1,0 +1,88 @@
+[package]
+name = "tems-audio-converter"
+version = "1.0.0"
+edition = "2021"
+authors = ["Philippe TEMESI"]
+description = "A desktop audio batch converter"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+rfd = "0.15"
+symphonia = { version = "0.5", default-features = false, features = ["all-formats", "all-codecs"] }
+oxiaudio-core = "0.2.1"
+oxiaudio-encode = "0.2.1"
+oxiaudio-decode = { version = "0.2.1", default-features = false }
+# Pure-Rust port of Fraunhofer FDK AAC (encoder only). Exposes AAC-LC,
+# HE-AAC, HE-AAC v2, AAC-LD, AAC-ELD and the MPEG-2 profiles.
+fdk-aac-rs = { version = "0.1", default-features = false, features = ["encoder"] }
+rusty-opus = "1.2"
+ape-decoder = "0.3"
+wavicle = { version = "0.2", default-features = false, features = ["decode"] }
+ogg = "0.9"
+# Pure-Rust Ogg Vorbis encoder, byte-identical to libvorbis 1.3.7. Pinned
+# because 0.1.0 is the first release (2026-11-28); its output/setup is part
+# of its API. Decoding stays on Symphonia (already a dependency).
+oxivorbis = "=0.1.0"
+rubato = "0.16.2"
+rusty_mp3 = "1.0.6"
+tems-mp3 = { path = "crates/tems-mp3" }
+walkdir = "2.5"
+twinvq = { path = "crates/vqf-rs" }
+# Pure-Rust Bonk lossy/lossless encoder and decoder.
+bonk = { path = "crates/bonk" }
+oac = { path = "crates/oac/oac" }
+# TeMS Advanced Audio (`.taa`): MDCT music codec, mono/stereo at 44.1/48 kHz.
+taa = { path = "crates/taa" }
+# OptimFROG (`.ofr`) lossless audio codec encoder/decoder.
+openfrog = { path = "crates/openfrog" }
+blr = { path = "crates/balrogg/blr" }
+image = { version = "0.25", default-features = false, features = ["png"] }
+oxideav-core = "0.1.43"
+oxideav-meta = { version = "0.0.4", default-features = false, features = ["audio"] }
+oxideav-cook = "0.0.3"
+oxideav-midi = "0.0.5"
+oxideav-g722 = "0.0.7"
+oxideav-tta = "0.0.4"
+oxideav-shorten = "0.0.4"
+lossless = { package = "rivet-lossless", git = "https://github.com/safewords/rivet-lossless", branch = "develop" }
+oxideav-dts = "0.0.3"
+oxideav-ac4 = "0.0.9"
+# Pure-Rust CELT codec and Ogg container used for the CELT encode/decode
+# paths. It replaces oxideav-celt for this application.
+celt-rs = { path = "crates/celt-rs" }
+# RealMedia demuxing plus the Cook / RealAudio decoders. NihAV is AGPL-3.0:
+# redistributing a build that includes it therefore requires complying with that licence.
+nihav_core = { path = "crates/nihav/nihav-core", default-features = false, features = ["decoders", "demuxers", "muxers", "compr"] }
+nihav_registry = { path = "crates/nihav/nihav-registry" }
+nihav_realmedia = { path = "crates/nihav/nihav-realmedia", default-features = false, features = ["demuxer_real", "decoder_cook", "decoder_realaudio144", "decoder_realaudio288", "decoder_ralf", "encoder_cook", "muxer_real"] }
+# Shared NihAV decoders and AVI/MOV/WAV support.
+nihav_commonfmt = { path = "crates/nihav/nihav-commonfmt", default-features = false, features = ["all_audio_decoders", "demuxer_avi", "demuxer_mov", "muxer_wav"] }
+# Extra NihAV audio codecs and containers not covered by the other backends.
+nihav_duck = { path = "crates/nihav/nihav-duck", default-features = false, features = ["decoder_dk3_adpcm", "decoder_dk4_adpcm", "decoder_on2avc"] }
+nihav_flash = { path = "crates/nihav/nihav-flash", default-features = false, features = ["decoder_flv_adpcm", "decoder_asao", "demuxer_flv", "encoder_flv_adpcm", "muxer_flv"] }
+nihav_qt = { path = "crates/nihav/nihav-qt", default-features = false, features = ["decoder_mace", "decoder_qdm", "decoder_qdm2", "decoder_ima_adpcm_qt"] }
+nihav_vivo = { path = "crates/nihav/nihav-vivo", default-features = false, features = ["decoder_g723_1", "decoder_siren", "demuxer_vivo"] }
+nihav_indeo = { path = "crates/nihav/nihav-indeo", default-features = false, features = ["decoder_imc"] }
+nihav_rad = { path = "crates/nihav/nihav-rad", default-features = false, features = ["decoder_smkaud", "decoder_smkvid", "decoder_binkaud", "decoder_binkvid", "demuxer_smk", "demuxer_bink", "encoder_binkaud", "encoder_binkvid", "muxer_bink"] }
+nihav_game = { path = "crates/nihav/nihav-game", default-features = false, features = ["all_audio_decoders", "all_demuxers", "decoder_bmv", "decoder_bmv3", "decoder_gdvvid", "decoder_rbt", "decoder_smush_video", "decoder_vmd", "decoder_vx"] }
+nihav_acorn = { path = "crates/nihav/nihav-acorn", default-features = false, features = ["decoder_rawaudio", "demuxer_armovie"] }
+nihav_ms = { path = "crates/nihav/nihav-ms", default-features = false, features = ["decoder_ms_adpcm", "decoder_ima_adpcm_ms", "encoder_ms_adpcm", "encoder_ima_adpcm_ms"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = { version = "0.30", default-features = false }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"
+panic = "abort"
+incremental = true
+
+# Vorbis encoding/decoding is CPU-bound; keep those hot paths fully optimized
+# even though the application itself is built for size.
+[profile.release.package.oxivorbis]
+opt-level = 3
+
+[profile.release.package.symphonia-codec-vorbis]
+opt-level = 3

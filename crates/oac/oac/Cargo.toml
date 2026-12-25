@@ -1,0 +1,22 @@
+[package]
+name = "oac"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure-Rust decoder and encoder for the Open Audio Codec (OAC) bitstream"
+repository = "https://github.com/AOMediaCodec/oac"
+keywords = ["oac", "audio", "codec", "decoder", "encoder"]
+categories = ["multimedia::audio", "multimedia::encoding"]
+
+[features]
+# Development-only codec stage profiler (see `src/opus/prof.rs`).
+profile = []
+# Development toggles read from the environment by the codec core.
+# Never enable in production.
+research = []
+
+[dependencies]
+ogg = "0.9"
+
+[dev-dependencies]
