@@ -24,13 +24,6 @@ Author: **Philippe TEMESI** — [tems.be](https://www.tems.be)
 - **Optional Balrogg compression** — archive MP3, Opus and Vorbis output with Balrogg (`.blr`).
 - **Audio-only extraction** — decode the audio track from media containers (AVI, MOV, FLV, MKV, WebM, RealMedia, etc.); video tracks are ignored.
 
-## Screenshots
-
-> Screenshots can be added here. The UI can also capture itself to a PNG with:
->
-> ```bash
-> tems-audio-converter --screenshot screenshot.png
-> ```
 
 ## Supported formats
 
@@ -194,7 +187,6 @@ Tests for the individual codec crates live in their respective directories under
 
 ## Developer notes
 
-- **Screenshot automation:** running the app with `--screenshot <path>` captures the main window to a PNG after a short delay and exits.
 - **Output naming:** output files are written next to the source files by default, or into the selected output folder. When a custom folder is selected and *Keep the original folder structure* is enabled, subfolders relative to each added folder are recreated.
 - **Encoder concurrency:** most formats run in parallel across CPU cores; VQF files are serialized because the VQF encoder already uses Rayon internally.
 - **Balrogg:** enabling Balrogg compression for MP3, Opus or Vorbis produces a `.blr` archive next to the output and removes the intermediate encoded file.
@@ -202,15 +194,3 @@ Tests for the individual codec crates live in their respective directories under
 ## Credits and license
 
 Created by **Philippe TEMESI** — [tems.be](https://www.tems.be).
-
-This application crate does not declare a license in its `Cargo.toml`; the bundled crates and dependencies carry their own licenses, including:
-
-- NihAV modules: **AGPL-3.0** — redistributing a build that includes them requires complying with that license.
-- Balrogg: **GPL-3.0-only**
-- TAA and Bonk: **GPL-2.0-or-later**
-- CELT (`celt-rs`): **BSD-2-Clause**
-- OAC: **BSD-3-Clause**
-- OptimFROG (`openfrog`): **MIT**
-- TeMS MP3: **MIT AND LGPL-2.0-or-later**
-- VQF (`twinvq`): **LGPL-2.1-or-later**
-- Other dependencies retain their respective licenses as listed in `Cargo.toml` and `Cargo.lock`.
